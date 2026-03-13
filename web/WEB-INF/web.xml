@@ -1,0 +1,28 @@
+<!--<web-app>-->
+
+<!--    <servlet>-->
+<!--        <servlet-name>PasswordServlet</servlet-name>-->
+<!--        <servlet-class>PasswordServlet</servlet-class>-->
+<!--    </servlet>-->
+
+<!--    <servlet-mapping>-->
+<!--        <servlet-name>PasswordServlet</servlet-name>-->
+<!--        <url-pattern>/generatePassword</url-pattern>-->
+<!--    </servlet-mapping>-->
+
+<!--</web-app>-->
+
+
+<web-app>
+
+    <servlet>
+        <servlet-name>PasswordServlet</servlet-name>
+        <servlet-class>passwordgenerator.controller.PasswordServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>PasswordServlet</servlet-name>
+        <url-pattern>/test</url-pattern>
+    </servlet-mapping>
+
+</web-app>
