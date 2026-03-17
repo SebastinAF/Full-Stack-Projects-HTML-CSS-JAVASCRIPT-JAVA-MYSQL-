@@ -1,28 +1,65 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Password Generator</title>
     <link rel="stylesheet" href="style.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-<h1>Password Generator</h1>
+<div class="bg-overlay"></div>
+<div class="particles" id="particles"></div>
 
-<input type="number" id="length" value="12">
+<div class="container">
 
-<button onclick="generatePassword()">
-    Generate Password
-</button>
+    <div class="crown-icon">♛</div>
+    <h1>Password Vault</h1>
+    <p class="subtitle">Forge an unbreakable key</p>
 
-<br><br>
+    <div class="divider">
+        <span class="line"></span>
+        <span class="diamond">◆</span>
+        <span class="line"></span>
+    </div>
 
-<input type="text" id="password" readonly>
+    <div class="card">
+
+        <div class="input-group">
+            <label for="length">Password Length</label>
+            <div class="number-input-wrapper">
+                <button class="stepper" onclick="changeLength(-1)">−</button>
+                <input type="number" id="length" value="12" min="4" max="32">
+                <button class="stepper" onclick="changeLength(1)">+</button>
+            </div>
+        </div>
+
+        <button class="generate-btn" onclick="generatePassword()">
+            <span class="btn-text">Generate Password</span>
+            <span class="btn-shimmer"></span>
+        </button>
+
+        <div class="result-group">
+            <div class="result-label">Your Secure Password</div>
+            <div class="result-box">
+                <input type="text" id="password" readonly placeholder="Click generate...">
+                <button class="copy-btn" onclick="copyPassword()" title="Copy to clipboard">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="copy-toast" id="copyToast">✦ Copied to clipboard!</div>
+        </div>
+
+    </div>
+
+    <div class="footer-text">Secured with 256-bit encryption</div>
+
+</div>
 
 <script src="script.js"></script>
-
 </body>
 </html>

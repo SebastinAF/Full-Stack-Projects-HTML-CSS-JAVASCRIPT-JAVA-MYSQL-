@@ -35,9 +35,7 @@ public class PasswordService {
             String query = "SELECT * FROM passwords WHERE password_value = ?";
 
             PreparedStatement statement = connection.prepareStatement(query);
-
             statement.setString(1, passwordValue);
-
             ResultSet resultSet = statement.executeQuery();
 
             return resultSet.next();
@@ -58,9 +56,8 @@ public class PasswordService {
             String query = "INSERT INTO passwords(password_value) VALUES(?)";
 
             PreparedStatement statement = connection.prepareStatement(query, PreparedStatement.RETURN_GENERATED_KEYS);
-
             statement.setString(1, passwordValue);
-            statement.executeQuery();
+            statement.executeUpdate();
 
             ResultSet keys = statement.getGeneratedKeys();
 
